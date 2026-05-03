@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BEAST MODE: HIT System</title>
+    <style>
+        :root {
+            /* Blackout Theme with Orange Accents */
+            --bg-color: #050505;
+            --container-bg: #121212;
+            --text-color: #f0f0f0;
+            --accent-color: #ff6600; /* Beast Mode Orange */
+            --accent-hover: #ff8533;
+            --border-color: #333333;
+            --table-bg: #1a1a1a;
+            --table-header: #242424;
+            --danger-color: #d32f2f;
+        }
+        
+        body { 
+            font-family: 'Impact', 'Segoe UI', sans-serif; 
+            background-color: var(--bg-color); 
+            color: var(--text-color); 
+            line-height: 1.6; 
+            margin: 0; 
+            padding: 20px; 
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .container { max-width: 950px; margin: 0 auto; }
+        
+        h1 { 
+            color: var(--accent-color); 
+            font-size: 2.5rem; 
+            text-align: center; 
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8); 
+            border-bottom: 3px solid var(--accent-color);
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+        
+        h2, h3 { color: var(--accent-color); }
+        
+        .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+        
+        .tab-btn { 
+            background-color: transparent; 
+            color: var(--accent-color); 
+            border: 2px solid var(--accent-color); 
+            padding: 12px 20px; 
+            cursor: pointer; 
+            border-radius: 4px; 
+            font-size: 16px; 
+            font-weight: bold; 
+            transition: all 0.2s ease-in-out; 
+            font-family: 'Impact', sans-serif;
+            letter-spacing: 1px;
+        }
+        
+        .tab-btn.active, .tab-btn:hover { 
+            background-color: var(--accent-color); 
+            color: #000; 
+            box-shadow: 0 0 10px var(--accent-color);
+        }
+        
+        .day-content { 
+            display: none; 
+            background-color: var(--container-bg); 
+            padding: 25px; 
+            border-radius: 8px; 
+            border: 1px solid var(--border-color); 
+            box-shadow: 0 8px 16px rgba(0,0,0,0.8); 
+        }
+        
+        .day-content.active { display: block; animation: fadeIn 0.3s; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .science-box { 
+            background-color: #111; 
+            padding: 20px; 
+            border-radius: 6px; 
+            margin-bottom: 20px; 
+            border-left: 5px solid var(--accent-color); 
+        }
+        .science-box p { font-family: 'Segoe UI', sans-serif; text-transform: none; font-size: 1.1rem;}
+        
+        .table-responsive { overflow-x: auto; margin-top: 15px; margin-bottom: 25px; }
+        table { width: 100%; border-collapse: collapse; background-color: var(--table-bg); min-width: 600px;}
+        th, td { border: 1px solid var(--border-color); padding: 15px; text-align: left; font-family: 'Segoe UI', sans-serif; text-transform: none;}
+        th { background-color: var(--table-header); color: var(--accent-color); font-weight: bold; font-family: 'Impact', sans-serif; text-transform: uppercase; font-size: 1.2rem;}
+        
+        .track-input { 
+            width: 100%; 
+            box-sizing: border-box; 
+            padding: 12px; 
+            background-color: #000; 
+            border: 1px solid var(--border-color); 
+            color: var(--accent-color); 
+            border-radius: 4px; 
+            font-size: 16px; 
+            font-weight: bold;
+            text-align: center;
+        }
+        .track-input:focus { outline: none; border-color: var(--accent-color); box-shadow: 0 0 8px rgba(255, 102, 0, 0.6); }
+        .track-input::placeholder { color: #555; font-weight: normal; font-style: italic;}
+        
+        .copy-btn { 
+            display: block; 
+            width: 100%; 
+            padding: 18px; 
+            margin-top: 20px; 
+            background-color: var(--accent-color); 
+            color: #000; 
+            border: none; 
+            border-radius: 6px; 
+            font-size: 20px; 
+            font-weight: bold; 
+            font-family: 'Impact', sans-serif;
+            cursor: pointer; 
+            text-transform: uppercase;
+            transition: all 0.2s; 
+            letter-spacing: 2px;
+        }
+        .copy-btn:hover { background-color: var(--accent-hover); transform: scale(1.02); box-shadow: 0 0 15px var(--accent-color); }
+        .copy-btn:active { transform: scale(0.98); }
+
+        .tag-failure { background-color: var(--danger-color); color: white; font-size: 0.8em; padding: 3px 8px; border-radius: 3px; font-weight: bold; display: inline-block; font-family: 'Impact', sans-serif;}
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🔥 BEAST MODE: H.I.T. SYSTEM 🔥</h1>
+
+    <div class="tabs">
+        <button class="tab-btn active" onclick="showDay('guida')">PROTOCOL</button>
+        <button class="tab-btn" onclick="showDay('monday')">MON: UPPER A</button>
+        <button class="tab-btn" onclick="showDay('tuesday')">TUE: LOWER A</button>
+        <button class="tab-btn" onclick="showDay('wednesday')">WED: UPPER B</button>
+        <button class="tab-btn" onclick="showDay('thursday')">THU: LOWER B</button>
+        <button class="tab-btn" onclick="showDay('friday')">FRI: UPPER C</button>
+    </div>
+
+    <!-- PROTOCOL GUIDELINES -->
+    <div id="guida" class="day-content active">
+        <h2>THE H.I.T. BLUEPRINT</h2>
+        
+        <div class="science-box">
+            <h3>⚙️ THE 75% RAMP-UP</h3>
+            <p>We are building into true Mentzer failure. Start at 75% intensity to adapt the central nervous system and bulletproof the joints. Once the groove is locked, turn the dial to 100% absolute failure.</p>
+        </div>
+
+        <div class="science-box">
+            <h3>🔩 ONE WORKING SET</h3>
+            <p>Do 1-2 light warm-up sets just to get blood flowing. Then, execute exactly <strong>ONE ALL-OUT WORKING SET</strong> per exercise. If you can physically move the weight another inch, the set isn't over.</p>
+        </div>
+
+        <div class="science-box">
+            <h3>📈 TRACK TO ATTACK</h3>
+            <p>Log your weights in the orange boxes below each exercise. Hit the big orange button at the bottom of the page to copy your stats directly to your clipboard for your notes.</p>
+        </div>
+    </div>
+
+    <!-- MONDAY: UPPER A -->
+    <div id="monday" class="day-content">
+        <h2>MONDAY: UPPER BODY A (THICKNESS)</h2>
+        <div class="table-responsive">
+            <table>
+                <tr><th>EXERCISE</th><th>SETS x REPS</th><th>EXECUTION</th><th>LOG (KG x REPS)</th></tr>
+                <tr>
+                    <td>Dumbbell 30° Incline Press</td>
+                    <td>1 x 6-10</td>
+                    <td>Neutral grip. Control the negative, explosive push. <span class="tag-failure">100% EFFORT</span></td>
+                    <td><input type="text" class="track-input" placeholder="e.g. 24kg x 8"></td>
+                </tr>
+                <tr>
+                    <td>Dumbbell Floor Press</td>
+                    <td>1 x 6-10</td>
+                    <td>Keep shoulders pinned to the floor. Pause at bottom.</td>
+                    <td><input type="text" class="track-input" placeholder="..."></td>
+                </tr>
+                <tr>
+                    <td>Dumbbell or T-Bar Rows</td>
+                    <td>1 x 6-10</td>
+                    <td>Brace core. Pull with elbows, squeeze blades.</td>
+                    <td><input type="text" class="track-input" placeholder="..."></td>
+                </tr>
+                <tr>
+                    <td>Heavy Cable Crunches</td>
+                    <td>1 x 10-12</td>
+                    <td>Go heavy. Round spine to crunch down hard.</td>
+                    <td><input type="text" class="track-input" placeholder="..."></td>
+                </tr>
+            </table>
+        </div>
+        <button class="copy-btn" onclick="copyWorkoutData('monday')">COPY WORKOUT LOG 📋</button>
+    </div>
+
+    <!-- TUESDAY: LOWER A -->
+    <div id="tuesday" class="day-content">
+        <h2>TUESDAY: LOWER BODY A (QUADS)</h2>
+        <div class="table-responsive">
+            <table>
+                <tr><th>EXERCISE</th><th>SETS x REPS</th><th>EXECUTION</th><th>LOG (KG x REPS)</th></tr>
+                <tr>
+                    <td>Leg Press</td>
+                    <td>1 x 8-12</td>
+                    <td>Deep range of motion. Do not lock out knees at top. <span class="tag-failure">100% EFFORT</span></td>
+                    <td><input type="text" class="track-input" placeholder="..."></td>
+                </tr>
+                <tr>
+                    <td>Leg Extensions</td>
+                    <td>1 x 10-12</td>
+                    <td>3 sec up, 3 sec down. Absolute torture.</td>
+                    <td><input type="text" class="track-input" placeholder="..."></td>
+                </tr>
+                <tr>
+                    <td>Standing Calf Raises</td>
+                    <td>1 x 12-15</td>
+                    <td>Full 1-second pause at the bottom stretch.</td>
+                    <td><input type="text" class="track-input" placeholder="..."></td>
+                </tr>
+            </table>
+        </div>
+        <button class="copy-btn" onclick="copyWorkoutData('tuesday')">COPY WORKOUT LOG 📋</button>
+    </div>
+
+    <!-- WEDNESDAY: UPPER B -->
+    <div id="wednesday" class="day-content">
+        <h2>WEDNESDAY: UPPER BODY B (WIDTH & SHOULDERS)</h2>
+        <div class="table-responsive">
+            <table>
+                <tr><th>EXERCISE</th><th>SETS x REPS</th><th>EXECUTION</th><th>LOG (KG x REPS)</th></tr>
+                <tr>
+                    <td>Lat Pulldown</td>
+                    <td>1 x 6-10</td>
+                    <td>Neutral grip. Arch back, pull to upper chest. <span class="tag-failure">100% EFFORT</span></td>
+                    <td><input type="text" class="track-input" placeholder="..."></td>
+                </tr>
+                <tr>
+                    <td>Seated DB Shoulder Press</td>
+                    <td>1 x 6-10</td>
+                    <td>Neutral grip. Elbows slightly tucked in front.</td>
+                    <td><input type="text" class="track-input" placeholder="..."></td>
+                </tr>
+                <tr>
+                    <td>Face Pulls</td>
+                    <td>1 x 10-15</td>
+                    <td>Pull rope to eyes, flare elbows for rear delts.</td>
+                    <td><input type="text" class="track-input" placeholder="..."></td>
+                </tr>
+            </table>
+        </div>
+        <button class="copy-btn" onclick="copyWorkoutData('wednesday')">COPY WORKOUT LOG 📋</button>
+    </div>
+
+    <!-- THURSDAY: LOWER B -->
+    <div id="thursday" class="day-content">
+        <h2>THURSDAY: LOWER BODY B (POSTERIOR)</h2>
+        <div class="table-responsive">
+            <table>
+                <tr><th>EXERCISE</th><th>SETS x REPS</th><th>EXECUTION</th><th>LOG (KG x REPS)</th></tr>
+                <tr>
+                    <td>Romanian Deadlifts (RDL)</td>
+                    <td>1 x 6-10</td>
+                    <td>Hinge at hips. Massive stretch in hamstrings. <span class="tag-failure">100% EFFORT</span></td>
+                    <td><input type="text" class="track-input" placeholder="..."></td>
+                </tr>
+                <tr>
+                    <td>Lying or Seated Leg Curls</td>
+                    <td>1 x 8-12</td>
+                    <td>Squeeze brutally hard at peak contraction.</td>
+                    <td><input type="text" class="track-input" placeholder="..."></td>
+                </tr>
+                <tr>
+                    <td>Hanging Leg Raises</td>
+                    <td>1 x Max</td>
+                    <td>Strict form, pull pelvis up to target deep core.</td>
+                    <td><input type="text" class="track-input" placeholder="..."></td>
+                </tr>
+            </table>
+        </div>
+        <button class="copy-btn" onclick="copyWorkoutData('thursday')">COPY WORKOUT LOG 📋</button>
+    </div>
+
+    <!-- FRIDAY: UPPER C -->
+    <div id="friday" class="day-content">
+        <h2>FRIDAY: UPPER BODY C (ARMS & DELTS)</h2>
+        <div class="table-responsive">
+            <table>
+                <tr><th>EXERCISE</th><th>SETS x REPS</th><th>EXECUTION</th><th>LOG (KG x REPS)</th></tr>
+                <tr>
+                    <td>DB Lateral Raises</td>
+                    <td>1 x 8-12</td>
+                    <td>Slight lean forward. Drag weight OUT, not up. <span class="tag-failure">100% EFFORT</span></td>
+                    <td><input type="text" class="track-input" placeholder="..."></td>
+                </tr>
+                <tr>
+                    <td>Hammer Curls</td>
+                    <td>1 x 8-10</td>
+                    <td>Build the brachialis for total arm width.</td>
+                    <td><input type="text" class="track-input" placeholder="..."></td>
+                </tr>
+                <tr>
+                    <td>Triceps Pushdowns (Rope)</td>
+                    <td>1 x 8-12</td>
+                    <td>Pin elbows to sides. Lock out completely at bottom.</td>
+                    <td><input type="text" class="track-input" placeholder="..."></td>
+                </tr>
+            </table>
+        </div>
+        <button class="copy-btn" onclick="copyWorkoutData('friday')">COPY WORKOUT LOG 📋</button>
+    </div>
+
+</div>
+
+<script>
+    function showDay(dayId) {
+        document.querySelectorAll('.day-content').forEach(el => el.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+        document.getElementById(dayId).classList.add('active');
+        event.currentTarget.classList.add('active');
+    }
+
+    function copyWorkoutData(dayId) {
+        const container = document.getElementById(dayId);
+        const title = container.querySelector('h2').innerText;
+        let dataToCopy = "🔥 " + title + " 🔥\n\n";
+        let hasData = false;
+
+        const rows = container.querySelectorAll('tr');
+        rows.forEach(row => {
+            const input = row.querySelector('.track-input');
+            if (input && input.value.trim() !== '') {
+                hasData = true;
+                const exerciseName = row.cells[0].innerText.split('\n')[0];
+                dataToCopy += `[ ] ${exerciseName}: ${input.value}\n`;
+            }
+        });
+
+        if (!hasData) {
+            alert("NO WEIGHTS LOGGED! Type your numbers in the boxes first, bro.");
+            return;
+        }
+
+        navigator.clipboard.writeText(dataToCopy).then(() => {
+            const btn = container.querySelector('.copy-btn');
+            const originalText = btn.innerText;
+            btn.innerText = "✅ LOG COPIED SUCCESSFULLY!";
+            btn.style.backgroundColor = "#fff";
+            btn.style.color = "#ff6600";
+            setTimeout(() => {
+                btn.innerText = originalText;
+                btn.style.backgroundColor = "var(--accent-color)";
+                btn.style.color = "#000";
+            }, 2500);
+        }).catch(err => {
+            alert("Error copying data: " + err);
+        });
+    }
+</script>
+
+</body>
+</html>
